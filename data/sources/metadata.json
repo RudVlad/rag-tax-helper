@@ -1,0 +1,20 @@
+[
+  {
+    "source_id": "ustawa-pit",
+    "file": "ustawa-pit.pdf",
+    "title": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/1991/350/text/U/D19910350Lj.pdf",
+    "tax_year": 2026,
+    "download_date": "2026-12-26",
+    "sha256": "eb6edc2c839c73ba203214a358ad5691ab2681c39921f03e810f10d6f63d7e93"
+  },
+  {
+    "source_id": "broszura-pit-37",
+    "file": "broszura-pit-37-2025.pdf",
+    "title": "Broszura informacyjna do PIT-37 za 2025 r.",
+    "url": "https://podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+    "tax_year": 2025,
+    "download_date": "2026-12-26",
+    "sha256": "89cae4a89ac5ab02cbbc0b8667dcbf3e85a423c49ab11a1aceaf10c5b5f73877"
+  }
+]
