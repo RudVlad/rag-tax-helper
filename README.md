@@ -6,7 +6,7 @@ Projekt zaliczeniowy z przedmiotu TEG. Bot nie udziela porad podatkowych.
 
 ## Stan projektu
 
-Gotowy jest szkielet repozytorium i zaślepka wyszukiwania `search()`, która zwraca **zmyślone dane testowe**. API, interfejs, agenci i prawdziwe wyszukiwanie powstaną w kolejnych krokach.
+Gotowy jest szkielet repozytorium, oficjalne źródła podzielone na fragmenty i zaślepka wyszukiwania `search()`, która zwraca **zmyślone dane testowe** i nie korzysta jeszcze z tych fragmentów. API, interfejs, agenci i prawdziwe wyszukiwanie powstaną w kolejnych krokach.
 
 ## Technologie
 
@@ -34,6 +34,17 @@ Klucze wpisz do `.env`. Ten plik nie trafia do repozytorium. Testy i zaślepka d
 .venv\Scripts\pre-commit run --all-files
 ```
 
+## Dane
+
+Źródła to ustawa o PIT z API Sejmu i broszura Ministerstwa Finansów do PIT-37 za 2025 rok. Pliki PDF i gotowe fragmenty są w repozytorium, więc tych poleceń potrzebujesz tylko do odświeżenia danych:
+
+```powershell
+.venv\Scripts\python -m ai.ingestion.download
+.venv\Scripts\python -m ai.ingestion.build_fragments
+```
+
+Ustawę dzielimy na artykuły i ustępy, a ustępy dłuższe niż 2000 znaków także na punkty. Broszurę dzielimy według nagłówków. Dzięki temu każdy fragment jest pełną myślą, którą można dokładnie zacytować. Braki danych opisuje [docs/ograniczenia.md](docs/ograniczenia.md).
+
 ## Wyszukiwanie
 
 ```python
@@ -49,10 +60,11 @@ Zaślepka ignoruje treść pytania. Dla roku innego niż 2026 zwraca pustą list
 
 | Katalog | Zawartość |
 |---|---|
-| `ai/` | RAG, agenci, prompty; obecnie `ai/rag/retrieval.py` |
+| `ai/` | RAG, agenci, prompty; obecnie `ai/rag/retrieval.py` i `ai/ingestion/` (pobieranie i podział źródeł) |
 | `backend/` | API w FastAPI |
 | `frontend/` | czat w Streamlit |
-| `data/sources/` | dokumenty źródłowe |
+| `data/sources/` | dokumenty źródłowe i ich metadane |
+| `data/fragments.jsonl` | fragmenty z metadanymi, z których powstanie baza |
 | `data/index/` | baza wektorowa Chroma |
 | `eval/` | pytania testowe i wyniki ewaluacji |
 | `docs/` | architektura i ograniczenia |
