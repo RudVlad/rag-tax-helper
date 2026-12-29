@@ -1,0 +1,105 @@
+flowchart TD
+    U["Użytkownik"] <--> APP
+
+    subgraph FRONT["frontend/: Streamlit"]
+        APP["app.py: czat, źródła, tryb rozmowy"] <--> CLIENT["api_client.py: send_message()"]
+    end
+
+    CLIENT -->|"POST /chat: session_id, message"| API
+    API -->|"answer, sources, mode"| CLIENT
+
+    subgraph BACK["backend/: FastAPI"]
+        API["main.py: /chat, /health"]
+    end
+
+    API -->|"graph.invoke(), thread_id = session_id"| R
+    OUT --> API
+
+    subgraph GRAPH["ai/graph.py: LangGraph, przekazania w ai/handoff.py"]
+        R{"ai/router.py: model wybiera intent"}
+        R -->|"question, w każdym trybie"| Q
+        R -->|"pit37, gdy mode = general"| ASK["ask_consent: pyta o zgodę"]
+        R -->|"pit37, gdy mode = pit37"| F
+        R -->|"consent_yes"| F
+        R -->|"consent_no"| DEC["declined: zostaje w general"]
+        R -->|"exit"| LEAVE["leave_pit37: mode = general, facts zostają"]
+        R -->|"unclear"| CLAR["clarify: dopytanie użytkownika"]
+        R -->|"inne obliczenia"| EXP["Wyjaśnienie zasad bez liczenia"]
+        R -->|"poza zakresem"| REF["Grzeczna odmowa"]
+
+        subgraph RAG["ai/rag/agent.py: nie zmienia mode ani facts"]
+            Q["Przepisanie pytania na samodzielne"] --> GEN["Odpowiedź tylko z fragmentów"]
+            GEN --> CHK["Sprawdzenie cytowań"]
+        end
+
+        subgraph PIT["ai/pit37/agent.py: mode = pit37, dopisuje facts"]
+            F["Zebranie brakujących faktów i walidacja"] --> CONF["Potwierdzenie danych przez użytkownika"]
+            CONF --> CALC["Sprawdzenie ulg i obliczenie podatku"]
+            CALC --> SUM["Podsumowanie pól do Twój e-PIT"]
+        end
+
+        F -.->|"przekazanie bez zgody: pytanie o przepisy"| Q
+        Q -.->|"przekazanie, gdy mode = general"| ASK
+        Q -.->|"przekazanie, gdy mode = pit37"| F
+        Q -.->|"drugie przekazanie w tej samej turze"| CLAR
+        F -.->|"drugie przekazanie w tej samej turze"| CLAR
+
+        CHK --> OUT["Koniec tury: answer, sources, mode"]
+        F -->|"brakuje danych: pyta o kolejną"| OUT
+        CONF -->|"czeka na potwierdzenie"| OUT
+        SUM --> OUT
+        ASK --> OUT
+        DEC --> OUT
+        LEAVE --> OUT
+        CLAR --> OUT
+        EXP --> OUT
+        REF --> OUT
+    end
+
+    CP[("Checkpointer w pamięci: messages, mode, facts")] <--> R
+
+    subgraph TOOLS["Narzędzia agentów: Python"]
+        T1["szukaj_w_przepisach"]
+        T2["terminy"]
+        T3["sprawdz_ulgi"]
+        T4["kalkulator_podatku"]
+    end
+
+    Q --> T1
+    Q --> T2
+    F --> T1
+    CALC --> T3
+    CALC --> T4
+
+    subgraph DATA["Dane i wyszukiwanie"]
+        SEARCH["ai/rag/retrieval.py: search()"]
+        SRC["data/sources/: dokumenty źródłowe"] --> ING["Podział na fragmenty i embeddingi"]
+        ING --> CHROMA[("data/index/: Chroma")]
+        CHROMA --> SEARCH
+        BM25["BM25"] --> SEARCH
+    end
+
+    T1 --> SEARCH
+
+    subgraph EXT["Usługi zewnętrzne"]
+        LLM["OpenAI: gpt-6-luna"]
+        EMB["OpenAI: text-embedding-3-small"]
+        LF["Langfuse: ślady"]
+    end
+
+    R -.-> LLM
+    GEN -.-> LLM
+    F -.-> LLM
+    ING -.-> EMB
+    SEARCH -.-> EMB
+    API -.-> LF
+
+    EVAL["eval/: pytania testowe i wyniki"] -.->|"ocena odpowiedzi"| GRAPH
+
+    classDef done fill:#d4edda,stroke:#2e7d32,color:#111
+    classDef stub fill:#fff3cd,stroke:#b8860b,color:#111
+    classDef plan fill:#eeeeee,stroke:#888888,color:#111,stroke-dasharray:4 3
+
+    class APP,CLIENT,ASK,DEC,LEAVE,CLAR,CP,OUT done
+    class API,R,SEARCH stub
+    class Q,GEN,CHK,F,CONF,CALC,SUM,EXP,REF,T1,T2,T3,T4,SRC,ING,CHROMA,BM25,LLM,EMB,LF,EVAL plan
