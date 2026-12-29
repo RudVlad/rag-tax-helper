@@ -42,3 +42,7 @@ Opisujemy, jakich narzędzi używaliśmy, do czego, co zadziałało, co nie i co
 ## Frontend: czat w Streamlit (29.12.2026)
 
 Claude Code w VS Code (model Claude Opus 5.6) napisał czat, klienta `POST /chat` i testy według planu projektu. Sprawdziliśmy go testami oraz w przeglądarce z tymczasowym, zmyślonym backendem, którego nie ma w repozytorium; z prawdziwym backendem nie był jeszcze sprawdzony. Nie udało się od razu: Ruff zgłosił za długą linię, a Streamlit domyślnie udostępniał czat w sieci lokalnej, więc ograniczyliśmy go do `localhost`.
+
+## Graf rozmowy: szkielet (29.12.2026)
+
+Claude Code w VS Code (model Claude Opus 5.6) pomógł osobie B napisać `ai/graph.py` i testy według jej diagramu: router, przejście do PIT-37 za zgodą i pytania w trakcie wypełniania bez utraty danych. Router to osobne zapytanie do modelu, który wybiera jedną z ustalonych wartości; testy podstawiają zamiast niego proste reguły, a z prawdziwym modelem jeszcze go nie sprawdziliśmy. Agenci RAG i PIT-37 to zaślepki w osobnych plikach. Gdy router się pomyli, agent może raz w turze przekazać wiadomość drugiemu, a kolejna próba kończy się dopytaniem użytkownika. Zrezygnowaliśmy z `interrupt` do pytania o zgodę, bo następna wiadomość użytkownika omijałaby router.
