@@ -1,0 +1,8 @@
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#1f6f5c"
+
+[server]
+address = "localhost" # bez tego czat jest widoczny w całej sieci lokalnej

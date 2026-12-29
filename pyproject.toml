@@ -12,6 +12,7 @@ dependencies = [
     # Dokładna wersja: baza Chroma jest w repozytorium i obie osoby muszą ją czytać tak samo.
     "chromadb==1.5.9",
     "fastapi~=0.168.5",
+    "httpx~=0.29.0",
     "langfuse~=5.3",
     "langgraph~=1.3",
     "openai~=3.76",
