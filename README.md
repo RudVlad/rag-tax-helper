@@ -6,7 +6,7 @@ Projekt zaliczeniowy z przedmiotu TEG. Bot nie udziela porad podatkowych.
 
 ## Stan projektu
 
-Gotowy jest szkielet repozytorium i zaślepka wyszukiwania `search()`, która zwraca **zmyślone dane testowe**. API, interfejs, agenci i prawdziwe wyszukiwanie powstaną w kolejnych krokach.
+Gotowy jest szkielet repozytorium i zaślepka wyszukiwania `search()`, która zwraca **zmyślone dane testowe**, oraz czat w Streamlit. Czat czeka na backend, więc na razie na każde pytanie pokazuje komunikat o braku połączenia. API, agenci i prawdziwe wyszukiwanie powstaną w kolejnych krokach.
 
 ## Technologie
 
@@ -26,6 +26,14 @@ Copy-Item .env.example .env
 Na Linuksie i macOS zamiast `.venv\Scripts\` wpisz `.venv/bin/`, a plik skopiuj przez `cp .env.example .env`. Aktywacja środowiska nie jest potrzebna.
 
 Klucze wpisz do `.env`. Ten plik nie trafia do repozytorium. Testy i zaślepka działają bez kluczy.
+
+Czat uruchomisz poleceniem:
+
+```powershell
+.venv\Scripts\python -m streamlit run frontend/app.py
+```
+
+Otworzy się pod adresem `http://localhost:8501`. Backendu szuka pod `http://localhost:8000`; inny adres ustawisz w `.env` jako `BACKEND_URL`. Frontend wysyła `POST /chat` z polami `session_id` i `message`, a oczekuje `answer`, `sources` (`title`, `url`, `tax_year`) i `mode` (`general` albo `pit37`).
 
 ## Testy i linter
 

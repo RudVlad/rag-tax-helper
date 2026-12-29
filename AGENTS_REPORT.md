@@ -38,3 +38,7 @@ Opisujemy, jakich narzędzi używaliśmy, do czego, co zadziałało, co nie i co
 - Gitleaks działa tylko przy commicie na komputerze autora, po `pre-commit install`. W CI nie znajdzie klucza, bo sprawdza pliki przygotowane do commita, a tam ich nie ma.
 
 **Poprawki ręczne autorów.** Na razie brak. Uzupełnimy po przeglądzie kodu.
+
+## Frontend: czat w Streamlit (29.12.2026)
+
+Claude Code w VS Code (model Claude Opus 5.6) napisał czat, klienta `POST /chat` i testy według planu projektu. Sprawdziliśmy go testami oraz w przeglądarce z tymczasowym, zmyślonym backendem, którego nie ma w repozytorium; z prawdziwym backendem nie był jeszcze sprawdzony. Nie udało się od razu: Ruff zgłosił za długą linię, a Streamlit domyślnie udostępniał czat w sieci lokalnej, więc ograniczyliśmy go do `localhost`.
