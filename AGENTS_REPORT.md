@@ -46,3 +46,7 @@ Claude Code w VS Code (model Claude Opus 5.6) napisał czat, klienta `POST /chat
 ## Graf rozmowy: szkielet (29.12.2026)
 
 Claude Code w VS Code (model Claude Opus 5.6) pomógł osobie B napisać `ai/graph.py` i testy według jej diagramu: router, przejście do PIT-37 za zgodą i pytania w trakcie wypełniania bez utraty danych. Router to osobne zapytanie do modelu, który wybiera jedną z ustalonych wartości; testy podstawiają zamiast niego proste reguły, a z prawdziwym modelem jeszcze go nie sprawdziliśmy. Agenci RAG i PIT-37 to zaślepki w osobnych plikach. Gdy router się pomyli, agent może raz w turze przekazać wiadomość drugiemu, a kolejna próba kończy się dopytaniem użytkownika. Zrezygnowaliśmy z `interrupt` do pytania o zgodę, bo następna wiadomość użytkownika omijałaby router.
+
+## Agent PIT-37: zbieranie danych (1.01.2027)
+
+Claude Code w VS Code (model Claude Opus 5.6) pomógł osobie B zaprojektować agenta PIT-37 jako podgraf LangGraph, który wyciąga dane z wiadomości, pyta o brakujące i prosi o ich potwierdzenie. Claude napisał wyciąganie danych z testami oraz podpiął zaślepki narzędzi; ich definicje napisze osoba B. Agenta nie sprawdziliśmy jeszcze z prawdziwym modelem.

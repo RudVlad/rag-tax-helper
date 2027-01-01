@@ -4,6 +4,10 @@ from langchain_core.messages import AIMessage
 from langgraph.types import Command
 
 from ai.models.chat_state import ChatState
+from ai.tools.deadlines import deadlines
+from ai.tools.search_regulations import search_regulations
+
+TOOLS = [search_regulations, deadlines]
 
 
 def rag(state: ChatState) -> dict | Command:

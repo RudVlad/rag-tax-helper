@@ -15,3 +15,4 @@ class ChatState(MessagesState):
     handed_off: bool
     intent: Intent
     sources: list[dict]
+    awaiting_confirmation: bool

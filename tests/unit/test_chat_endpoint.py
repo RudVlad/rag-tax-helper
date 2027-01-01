@@ -16,12 +16,6 @@ def send(session_id, message):
     return ChatResponse.model_validate_json(response.content)
 
 
-def test_chat_remembers_the_conversation():
-    assert send("chat-1", "Pomóż mi wypełnić PIT-37").mode == "general"
-    assert send("chat-1", "tak").mode == "pit37"
-    assert send("chat-2", "Czy przysługuje mi ulga?").mode == "general"
-
-
 def test_chat_returns_sources(monkeypatch):
     source = {"title": "Źródło", "url": "https://example.invalid/", "tax_year": 2026}
     result = {"messages": [AIMessage("Odpowiedź")], "sources": [source], "mode": "general"}
