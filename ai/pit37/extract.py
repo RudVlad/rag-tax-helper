@@ -47,7 +47,7 @@ def extract_facts(messages: list[AnyMessage]) -> tuple[dict, ExtractedFacts]:
     extracted = ask_model(messages)
     facts = {}
     for name, value in extracted.model_dump(
-        exclude={"is_question", "confirms", "wants_exit"}
+        exclude={"needs_help", "is_question", "confirms", "wants_exit"}
     ).items():
         if value is None or value < 0:
             continue

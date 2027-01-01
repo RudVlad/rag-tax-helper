@@ -14,6 +14,7 @@ from ai.tools.tax_calculator import tax_calculator
 
 
 class Pit37State(ChatState):
+    needs_help: bool
     is_question: bool
     wants_exit: bool
     confirmed: bool
@@ -23,18 +24,19 @@ def extract(state: Pit37State) -> dict:
     facts, extracted = extract_facts(state["messages"])
     return {
         "facts": facts,
-        "is_question": extracted.is_question,
+        "needs_help": extracted.needs_help,
+        "is_question": extracted.is_question and not extracted.needs_help,
         "wants_exit": extracted.wants_exit,
         "confirmed": state.get("awaiting_confirmation", False) and extracted.confirms and not facts,
         "awaiting_confirmation": False,
     }
 
 
-def route(state: Pit37State) -> Literal["ask", "confirm", "calculate", "__end__"]:
+def route(state: Pit37State) -> Literal["ask", "explain", "confirm", "calculate", "__end__"]:
     if state["is_question"] or state["wants_exit"]:
         return END
     if next_step(state["facts"]):
-        return "ask"
+        return "explain" if state["needs_help"] else "ask"
     if state["confirmed"]:
         return "calculate"
     return "confirm"
@@ -42,6 +44,11 @@ def route(state: Pit37State) -> Literal["ask", "confirm", "calculate", "__end__"
 
 def ask(state: Pit37State) -> dict:
     return {"messages": [AIMessage(next_step(state["facts"]).question)]}
+
+
+def explain(state: Pit37State) -> dict:
+    step = next_step(state["facts"])
+    return {"messages": [AIMessage(f"{step.help}\n\n{step.question}")]}
 
 
 def confirm(state: Pit37State) -> dict:
@@ -66,7 +73,7 @@ builder = StateGraph(Pit37State)
 builder.add_node("extract", extract)
 builder.add_edge(START, "extract")
 builder.add_conditional_edges("extract", route)
-for node in (ask, confirm, calculate):
+for node in (ask, explain, confirm, calculate):
     builder.add_node(node.__name__, node)
     builder.add_edge(node.__name__, END)
 

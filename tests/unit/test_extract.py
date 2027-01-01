@@ -11,7 +11,7 @@ from ai.models.extracted_facts import ExtractedFacts
 from ai.pit37.extract import extract_facts
 from ai.pit37.steps import STEPS
 
-FLAGS = {"is_question", "confirms", "wants_exit"}
+FLAGS = {"needs_help", "is_question", "confirms", "wants_exit"}
 
 
 @pytest.fixture

@@ -19,7 +19,10 @@ from ai.router import detect_intent
 
 def router(state: ChatState) -> dict:
     mode = state.get("mode", "general")
-    intent = detect_intent(state["messages"], mode, state.get("awaiting_consent", False))
+    if mode == "pit37":
+        intent = "pit37"
+    else:
+        intent = detect_intent(state["messages"], mode, state.get("awaiting_consent", False))
     return {
         "mode": mode,
         "intent": intent,
