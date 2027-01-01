@@ -1,6 +1,7 @@
 """Agent PIT-37: pomaga wypełnić zeznanie. UWAGA: to jest zaślepka."""
 
 from langgraph.types import Command
+
 from ai.handoff import hand_off_to_rag
 from ai.models.chat_state import ChatState
 from ai.pit37.graph import pit37_graph

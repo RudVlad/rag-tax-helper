@@ -13,7 +13,9 @@ def hand_off_to_rag(state: ChatState) -> Command:
     """Dla agenta PIT-37: wiadomość jest pytaniem o przepisy. Nie wymaga zgody."""
     if state["handed_off"]:
         return Command(goto="clarify")
-    return Command(goto="rag", update={"mode": "pit37", "handed_off": True, "awaiting_consent": False})
+    return Command(
+        goto="rag", update={"mode": "pit37", "handed_off": True, "awaiting_confirmation": False}
+    )
 
 
 def hand_off_to_pit37(state: ChatState) -> Command:

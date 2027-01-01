@@ -1,11 +1,13 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
+
 @dataclass
 class Step:
     name: str
     question: str
     condition: Callable[[dict], bool] = lambda facts: True
+
 
 STEPS = [
     Step("income", "Jaki był Twój przychód?"),
@@ -15,6 +17,7 @@ STEPS = [
     Step("contributions", "Ile wyniosły składki na ubezpieczenia społeczne z PIT-11?"),
     Step("advances", "Ile zaliczek na podatek pobrał pracodawca według PIT-11?"),
 ]
+
 
 def next_step(facts):
     for step in STEPS:
